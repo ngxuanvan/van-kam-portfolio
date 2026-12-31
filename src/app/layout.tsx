@@ -3,25 +3,25 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { base } from "@/data/meta";
 const f0 = localFont({
-  src: "../../site/kam-fonts/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
+  src: "../fonts/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
   variable: "--f0",
   weight: "100 900",
   adjustFontFallback: false,
 });
 const f1 = localFont({
-  src: "../../site/kam-fonts/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  src: "../fonts/dm-sans/files/dm-sans-latin-wght-normal.woff2",
   variable: "--f1",
   weight: "100 900",
   adjustFontFallback: false,
 });
 const f2 = localFont({
-  src: "../../site/kam-fonts/geist-mono/files/geist-mono-latin-wght-normal.woff2",
+  src: "../fonts/geist-mono/files/geist-mono-latin-wght-normal.woff2",
   variable: "--f2",
   weight: "100 900",
   adjustFontFallback: false,
 });
 const f3 = localFont({
-  src: "../../site/kam-fonts/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
+  src: "../fonts/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
   variable: "--f3",
   weight: "400",
   style: "italic",

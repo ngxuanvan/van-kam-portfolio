@@ -1,7 +1,7 @@
-@import "../../site/kam-fonts/plus-jakarta-sans/style.css";
-@import "../../site/kam-fonts/dm-sans/style.css";
-@import "../../site/kam-fonts/geist-mono/style.css";
-@import "../../site/kam-fonts/instrument-serif/style.css";
+@import "../fonts/plus-jakarta-sans/style.css";
+@import "../fonts/dm-sans/style.css";
+@import "../fonts/geist-mono/style.css";
+@import "../fonts/instrument-serif/style.css";
 :root {
   --heading: var(--f0), "Plus Jakarta Sans Variable", sans-serif;
   --body:

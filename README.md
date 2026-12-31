@@ -11,11 +11,12 @@ Kiểm tra bằng `npm run lint`, `npm run typecheck` và `npm run build`.
 - Hồ sơ, điều hướng, học vấn và liên hệ: `src/components/Profile.tsx`, `src/data/meta.ts`.
 - Dự án, báo cáo mẫu, công cụ và chứng chỉ: `src/data/`. Bản dịch: `src/i18n/vi.ts` và các cặp nội dung EN/VI trong dữ liệu.
 - Ảnh, logo và CV: `public/`. Bố cục: `src/app/globals.css`.
-- Giữ thư mục `site/` để so sánh với `site/index.html`. Font local vẫn được đọc từ `site/kam-fonts/`.
+- Font local: `src/fonts/` (gồm các bộ ký tự tiếng Việt).
 
-Nhánh migration dùng Next.js tại thư mục gốc, không dùng output tĩnh site/.
-Không đẩy nhánh hoặc triển khai trước khi được duyệt. PROMPT.md mô tả phiên bản HTML trước migration.
+## Phiên bản
 
-The dashboard is simulated, certificate artwork and experience previews are examples.
-Contact opens the visitor's email client. The CV, email and portrait are public assets.
-See PROMPT.md for design and maintenance instructions.
+Nhánh `main` dùng Next.js App Router. Vercel tự triển khai khi push lên `main`.
+Bản HTML độc lập và hướng dẫn cũ nằm trên [backup-html](https://github.com/ngxuanvan/van-kam-portfolio/tree/backup-html). Để xem riêng, chạy `git worktree add ../van-html backup-html` rồi mở `../van-html/site/index.html`.
+
+Dashboard dùng dữ liệu mô phỏng. Chứng chỉ và ảnh công việc là minh họa.
+Form mở ứng dụng email của người xem. CV, email và ảnh chân dung là tài nguyên công khai.
