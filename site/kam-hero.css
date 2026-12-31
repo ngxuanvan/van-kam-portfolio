@@ -18,7 +18,6 @@ nav,.actions,.ctas,.social,.status,.actions .btn{display:flex;align-items:center
 nav{position:relative;gap:0;padding:5px;background:var(--paper);border:1px solid var(--edge);border-radius:40px;box-shadow:0 6px 24px #234f8810;font-size:14px}
 nav a{padding:10px 13px;z-index:1}
 nav i{position:absolute;left:0;height:calc(100% - 10px);background:var(--tint);border-radius:30px;transition:transform .32s,width .32s}
-nav i:before{content:'';position:absolute;top:-6px;left:30%;width:40%;height:3px;background:var(--blue);box-shadow:0 2px 9px #2867ff66;border-radius:4px}
 nav a[aria-current]{color:var(--blue)}
 .actions{gap:3px}
 .actions button{background:none!important;color:inherit!important;padding:0;width:40px;height:44px}
