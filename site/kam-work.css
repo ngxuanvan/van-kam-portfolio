@@ -1,0 +1,42 @@
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.filters button{border-radius:30px;padding:12px 16px;font-size:14px}
+body .filters button[aria-pressed=false]{background:transparent;color:var(--muted)!important}
+body .filters button[aria-pressed=false]:hover{background:var(--tint)}
+html[data-layout=B] #work .featured{align-items:stretch}
+.project{position:relative;display:flex;flex-direction:column;min-width:0;--light:#ffba752e;--accent:#b64a16}
+.project+.project{--light:#529fff28;--accent:#245eec}
+.dark .project{--accent:#ffbe84}.dark .project+.project{--accent:#92baff}
+html[data-layout=B] #work .project{border-radius:18px;background:radial-gradient(300px circle at var(--x,-500px) var(--y,0),var(--light),transparent),var(--paper);border:1px solid var(--edge);padding:12px;box-shadow:0 6px 24px #18385608}
+.art{position:relative;overflow:hidden;border-radius:12px}
+.art img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .45s}
+.art:after{content:'↗';position:absolute;right:14px;bottom:14px;background:white;color:#182137;border-radius:50%;padding:6px;width:30px;text-align:center;font-size:20px;transition:transform .3s}
+.project .copy{display:flex;flex-direction:column;flex:1;padding:22px 14px 10px}
+.copy label{font:600 12px 'Geist Mono Variable',monospace;color:var(--accent);text-transform:uppercase}
+.copy h3{font-size:24px;margin:6px 0}
+.copy p{font-size:15px;margin-bottom:10px}
+.copy .tags{margin-top:auto}
+body .project button{padding:20px 0 0;text-align:left;background:none!important;color:var(--blue)!important;transform:none}
+.project button:after{position:absolute;inset:0;content:''}
+.other{margin-top:34px}
+.other a{display:flex;align-items:center;gap:16px;padding:10px 0;font-weight:600}
+.other img{width:76px;height:44px;object-fit:cover;border-radius:6px}
+.other a:after{content:'↗';margin-left:auto;color:var(--blue)}
+#work [hidden]{display:none}
+#study{padding:0;border:none;background:var(--paper);color:var(--ink);width:min(900px,96%);max-height:94dvh;border-radius:18px;overscroll-behavior:contain}
+#study::backdrop{background:#0e1739aa;backdrop-filter:blur(5px)}
+#study button{position:sticky;top:14px;float:right;margin:0 14px -44px 0;z-index:1;padding:10px;background:white;border-radius:50%;box-shadow:0 2px 14px #0002}
+#study img{display:block;width:100%}
+#study button img{width:24px}
+#study article{padding:5%}
+#study h3{font-size:19px}
+body:has(#study[open]){overflow:hidden}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .project:hover .art img{transform:translate(var(--dx,0),var(--dy,0)) scale(1.055)}
+ .project:hover .art:after{transform:rotate(10deg) translateY(-3px)}
+}
+@media(max-width:720px){
+ .filters button{font-size:13px;padding:12px 10px}
+ .project .copy{padding:16px 5px 8px}
+ .copy h3{font-size:21px}
+ #study h2{font-size:26px}
+}

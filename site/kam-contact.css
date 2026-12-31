@@ -1,0 +1,53 @@
+.reach{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#reachCard,#contact form{display:flex;flex-direction:column;min-width:0;border:1px solid var(--edge);border-radius:22px;padding:32px;background:var(--paper)}
+#reachCard{position:relative;isolation:isolate;background:linear-gradient(145deg,var(--tint),var(--paper))}
+#reachCard:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(280px circle at var(--cx,50%) var(--cy,50%),#4184ff29,transparent);opacity:0;transition:opacity .3s}
+#reachCard:is(:hover,:focus-within,.touch):before{opacity:1}
+.available,.local,.reach-links a,.reach-links>div,#end .end-row,#end .end-links,#magnet button{display:flex;align-items:center;gap:12px}
+.available{font-size:14px;font-weight:600;color:var(--muted)}
+.available:before{content:"";width:9px;height:9px;border-radius:50%;background:#11ad80;box-shadow:0 0 0 5px #11ad801a}
+#reachCard h3{font:700 34px/1.15 var(--heading);max-width:14em;text-wrap:balance;margin:26px 0 12px}
+#reachCard p{font-size:16px;line-height:1.6;color:var(--muted);margin-bottom:28px}
+.reach-links{margin-top:auto;font-size:16px;font-weight:600}
+.reach-links>*,.reach-links a{min-height:55px;min-width:0;overflow-wrap:anywhere}
+.reach-links>*{border-top:1px solid var(--edge)}
+.reach img,#end img{width:19px;height:19px;flex:none}
+.reach-links a img:last-child:not(:first-child),#copyMail{margin-left:auto;transition:transform .2s}
+.reach-links a:hover img:last-child:not(:first-child){transform:translate(3px,-3px)}
+.reach-links a:hover,#end a:hover{color:var(--blue)}
+.reach-links>div{position:relative}
+#contact #copyMail,#toTop{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border-radius:50%;background:transparent!important}
+#toTop{border:1px solid var(--edge)}
+#copyNote:not(:empty){position:absolute;right:0;bottom:90%;font-size:13px;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--paper)}
+#contact form{gap:16px}
+#contact label{font-size:14px;font-weight:600;color:var(--ink)}
+#contact :is(input,textarea){display:block;border:1px solid var(--edge);border-radius:10px;margin:6px 0 0;font-size:16px;font-weight:400;background:var(--paper);color:var(--ink);transition:border-color .25s,box-shadow .25s}
+#contact textarea{height:116px;resize:vertical}
+#contact :is(input,textarea):focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px #2368ff18}
+#magnet{margin-top:auto}
+#magnet button{font:600 16px var(--heading);width:100%;justify-content:center;min-height:50px;border-radius:12px;background:#235cec;transition:transform .18s ease-out,background .2s}
+#magnet button:hover{background:#164bc8}
+#magnet img,.dark .reach-links img,.dark #end img{filter:brightness(0) invert(1)}
+#end{display:block;color:var(--muted);border-top:1px solid var(--edge);padding-bottom:72px}
+#end .end-row{justify-content:space-between;flex-wrap:wrap}
+#end .end-links{gap:22px;font-weight:600}
+.local{gap:8px}
+#saigon{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:650}
+#signature{display:block;margin:26px 0 34px;font:800 194px var(--heading);color:var(--blue);fill:var(--tint);stroke:color-mix(in srgb,var(--blue) 36%,transparent);stroke-width:1}
+#signature use{opacity:0;transition:opacity .4s}
+#signature.active use{opacity:1}
+#end .end-row:last-child{padding-top:22px;border-top:1px solid var(--edge)}
+@media(max-width:850px){
+ .reach{grid-template-columns:minmax(0,1fr)}
+ #reachCard,#contact form{padding:22px}
+ #reachCard h3{font-size:28px}
+ #end .end-row:first-child .end-links{display:none}
+}
+@media(max-width:480px){
+ #reachCard,#contact form{padding:18px}
+ .reach-links{font-size:14px}
+ .reach-links a,.reach-links>div{gap:6px}
+ #end .end-row:last-child{flex-direction:column-reverse;align-items:flex-start}
+ #signature{margin:18px 0}
+}
+@media(prefers-reduced-motion:reduce){#contact *,#end *{transition:none!important;transform:none!important}}

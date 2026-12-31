@@ -1,0 +1,76 @@
+#about .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#about section{align-items:center}
+[data-layout=B] #about .grid .bio:first-child{padding:34px;background-color:var(--tint);border-radius:20px;background-image:radial-gradient(280px circle at var(--x,-500px) var(--y,0),#ffffff66,transparent)}
+#about small{font:600 15px var(--heading);color:var(--blue);margin-bottom:18px}
+#about h2{font-size:44px;line-height:1.14;margin-bottom:22px}
+#about h2 em{display:block}
+#about p{margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags i{color:var(--blue);font:500 12px var(--body);background:var(--tint);padding:6px 10px;border-radius:20px}
+.bio i{background:var(--paper)}
+#about .grade{display:flex;flex-direction:column;justify-content:center;align-items:start;padding:22px;font-size:14px}
+.grade img{height:34px;width:90px;object-fit:contain;object-position:left}
+#about .grade b{font:500 16px var(--heading);color:var(--muted);margin:14px 0 5px;white-space:nowrap}
+.grade output{font-size:48px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.city{position:relative;isolation:isolate;overflow:hidden;grid-column:1/-1;align-content:center;padding:24px;background:var(--paper);border-radius:20px;color:var(--muted);font-size:14px}
+[data-layout=B] .city{border:1px solid var(--edge);box-shadow:0 4px 24px #0f172a09}
+.city strong{display:block;color:var(--ink);font:700 23px var(--heading);margin:6px 0}
+.city div:last-child{margin-top:16px;font:13px 'Geist Mono Variable',monospace}
+.city time,.path time{color:var(--blue)}
+.city svg{position:absolute;right:0;top:0;width:62%;height:100%;margin:0;mask-image:linear-gradient(90deg,transparent,#000 55%);z-index:-1;transition:transform .5s}
+.city:hover svg{transform:scale(1.08)}
+.city i{position:absolute;top:47%;right:23%;width:16px;height:16px;background:#2463ee;border:3px solid white;border-radius:50%;box-shadow:0 0 0 8px #2563eb22}
+.city i:after,.path li:last-child:after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--blue);animation:ping 2.6s infinite}
+@keyframes ping{to{transform:scale(2.5);opacity:0}}
+#background{padding-top:10px}
+#background>div{min-width:0}
+#background small{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+#background small img{width:25px;filter:invert(32%) sepia(85%) saturate(3101%) hue-rotate(218deg)}
+#background strong{display:block;font:650 17px/1.42 var(--heading)}
+#background p{margin:4px 0 0;font-size:15px}
+.school{align-items:flex-start;margin:0}
+.school+.school{margin-top:32px}
+.school img{transition:transform .25s}
+.school:hover img{transform:translateY(-3px)}
+.school time,.path time{font:13px "Geist Mono Variable",monospace}
+.school time{color:var(--muted)}
+.path{margin:0;padding:0;list-style:none}
+.path li{position:relative;padding:0 0 20px 32px;--delay:0ms}
+.path li:nth-child(2){--delay:400ms}
+.path li:nth-child(3){--delay:800ms}
+.path li:last-child{--delay:1200ms;padding-bottom:0}
+.path li:before{content:'';position:absolute;left:3px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--tint);z-index:1}
+.path li:not(:last-child):after{content:'';position:absolute;left:8px;top:12px;height:100%;width:2px;background:var(--blue);transform-origin:top}
+.path li:last-child:after{inset:7px auto auto 3px;width:10px;height:10px;animation:none}
+.dark .grade img{background:white;padding:4px;border-radius:6px}
+.dark .city svg{filter:brightness(.5)}
+@media(prefers-reduced-motion:no-preference){
+ .seen .tags i,.bio.seen p{animation:enter .5s backwards}
+ .seen .tags i:nth-child(2){animation-delay:.1s}
+ .seen .tags i:nth-child(3){animation-delay:.2s}
+ .path.seen li:not(:last-child):after{animation:draw .42s var(--delay) backwards linear}
+ .path.seen li:before,.path.seen li>*{animation:arrive .36s var(--delay) backwards}
+ .path.seen li:last-child:after{animation:ping .85s 1.3s forwards}
+}
+@keyframes draw{from{transform:scaleY(0)}}
+@keyframes arrive{from{opacity:0;transform:translateX(-6px)}}
+@media(max-width:900px){
+ #about .grid{grid-template-columns:1fr}
+ #about h2 em{display:inline}
+ .city{min-height:168px}
+}
+@media(max-width:600px){
+ #about h2{font-size:34px}
+ #about h2 em{display:block}
+ [data-layout=B] #about .grid .bio:first-child,html[data-layout=B] #background .tile{padding:20px}
+ #about .grade{padding:14px 10px;font-size:13px}
+ #about .grade b{font-size:13px}
+ .grade output{font-size:32px}
+ .grade img{height:27px;width:74px}
+ .city{padding:16px}
+ .city strong{font-size:18px}
+ .city i{right:16%}
+ .city svg{width:52%}
+ #background .school{display:block}
+ #background .school img{width:62px;margin-bottom:6px}
+}
